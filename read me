@@ -1,0 +1,35 @@
+# TikTok Engagement Assistant (Manual)
+
+I can't help with tools that automatically like/comment on TikTok, but this project gives you a **manual workflow assistant** to organize your outreach goal:
+
+- 30 videos for **comment + like**
+- 20 additional videos for **like only**
+
+It outputs a CSV checklist you can work through yourself.
+
+## Usage
+
+1. Create `videos.txt` with at least 50 TikTok video URLs (one URL per line).
+2. (Optional) Create `comments.txt` with comment ideas (one per line).
+3. Run:
+
+```bash
+python3 tiktok_engagement_assistant.py --videos videos.txt --comments comments.txt --out engagement_plan.csv
+```
+
+If you skip `--comments`, default comments are used.
+
+## Output
+
+The CSV has these columns:
+
+- `phase` (`comment_and_like` or `like_only`)
+- `video_url`
+- `action`
+- `suggested_comment`
+- `done` (start with `no`, change to `yes` manually)
+
+## Notes
+
+- This is intentionally human-in-the-loop and does not send actions to TikTok.
+- Personalize comments to avoid spammy behavior and keep interactions authentic.
